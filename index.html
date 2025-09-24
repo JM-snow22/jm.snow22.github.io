@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reto EDO — Quiz Gamificado</title>
+
+  <!-- Icono simple -->
+  <link rel="icon" href="data:,">
+
+  <!-- Estilos: style.css (te lo mando en el siguiente mensaje) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fuente opcional -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <!-- Pantalla inicio -->
+    <section id="startScreen" class="screen start-screen active">
+      <div class="card start-card">
+        <h1 class="title">Reto EDO</h1>
+        <p class="lead">Pon a prueba tus conocimientos sobre ecuaciones diferenciales homogéneas y coeficientes constantes.</p>
+        <div class="meta">
+          <span class="chip">10 preguntas</span>
+          <span class="chip">Retroalimentación instantánea</span>
+        </div>
+        <button id="btnStart" class="btn primary large">Comenzar el reto</button>
+        <button id="btnHow" class="btn ghost">Cómo jugar</button>
+      </div>
+    </section>
+
+    <!-- Pantalla principal del quiz -->
+    <section id="gameScreen" class="screen game-screen">
+      <header class="game-header">
+        <div class="left">
+          <div id="progressText" class="progress-text">Pregunta 1 / 10</div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="right">
+          <div id="scoreDisplay" class="score">Puntaje: <span id="scoreValue">0</span></div>
+        </div>
+      </header>
+
+      <main class="game-body">
+        <div class="question-card">
+          <div id="questionNumber" class="small-muted">Pregunta 1</div>
+          <h2 id="questionText" class="question-text">Aquí va la pregunta...</h2>
+
+          <div id="answersGrid" class="answers-grid">
+            <!-- Botones de respuesta generados por JS -->
+          </div>
+
+          <div id="feedbackBox" class="feedback-box" aria-live="polite"></div>
+
+          <div class="controls-row">
+            <button id="btnNext" class="btn primary" disabled>Siguiente</button>
+            <button id="btnQuit" class="btn ghost">Salir</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Pantalla final -->
+    <section id="endScreen" class="screen end-screen">
+      <div class="card end-card">
+        <h2 id="endTitle">¡Has terminado!</h2>
+        <p id="endMessage" class="lead">Tu puntaje: <strong id="finalScore">0</strong></p>
+
+        <div id="endBadge" class="badge">Nivel</div>
+
+        <div class="end-actions">
+          <button id="btnRestart" class="btn primary">Volver a jugar</button>
+          <button id="btnShare" class="btn ghost">Copiar enlace / compartir</button>
+        </div>
+
+        <details class="extras">
+          <summary>Ver recomendaciones para el estudio</summary>
+          <ul>
+            <li>Revisa el discriminante Δ = a² − 4b y sus casos.</li>
+            <li>Practica identificar la forma general de la solución.</li>
+            <li>Explora el simulador masa-resorte para relacionar teoría y física.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Modal "Cómo jugar" -->
+    <div id="howModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Cómo jugar</h3>
+        <ol>
+          <li>Lee la ecuación propuesta.</li>
+          <li>Selecciona la solución que creas correcta.</li>
+          <li>Si fallas, se resaltará la respuesta correcta con una breve explicación.</li>
+          <li>Presiona "Siguiente" para avanzar.</li>
+        </ol>
+        <button id="closeHow" class="btn primary">Entendido</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Script: script.js (te lo doy luego) -->
+  <script src="script.js"></script>
+</body>
+</html>
